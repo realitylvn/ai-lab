@@ -1,12 +1,18 @@
 # Parametric AI Lab
 
-**Compare two renders before you see their names.** Mark the detail that matters and take a precise revision brief into your own AI client.
+**Did the AI revision fix the detail you marked?** Start with one render, mark what should change and protect what you want to keep. Review the return offline.
 
-[Download Frame Check · HTML, 4.62 MB](https://github.com/realitylvn/ai-lab/releases/download/v0.1.0/Frame-Check.html) · [Get the offline Lab · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.1.0/Parametric-AI-Lab-0.1.0.zip) · [Release notes](CHANGELOG.md)
+[Download Frame Check · HTML, 4.64 MB](https://github.com/realitylvn/ai-lab/releases/download/v0.2.0/Frame-Check.html) · [Get the offline Lab · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.2.0/Parametric-AI-Lab-0.2.0.zip) · [Release notes](CHANGELOG.md)
 
-[![Ignition cutaway showing the star behind the turbine housing](media/cutaway.png)](entries/ignition/2026-12-17-core/entry.md)
+[![Original, brighter, uniform and shaped light on the Presence gimbal](entries/presence/2026-12-18-band/detail.jpg)](entries/presence/2026-12-18-band/entry.md)
+
+Both of the last two edits change **3,566 pixels** in the mark. Their average brightness differs by about a tenth on a 255-point scale. Which strip looks lit? [Try the Presence example offline](https://github.com/realitylvn/ai-lab/releases/download/v0.2.0/Presence.html) · [Check the numbers](entries/presence/2026-12-18-band/entry.md)
 
 [@realitylvn](https://www.instagram.com/realitylvn/) builds tools for artists working with AI in 3D, motion and design. Each study starts with a decision from a real production.
+
+## Review a revision
+
+In **Frame-Check.html**, use **Open images** to open a single original. Mark the change, protect a second detail and save your marks. Share only the brief or crop you choose. Use **Open revised frame** with the same camera and dimensions, inspect the changes and save your decision. [How it works](GUIDE.md)
 
 ## Try a blind review
 
@@ -23,8 +29,11 @@ For your own shot, open two identically sized stills with different filenames. U
 
 | Question | Try it |
 | --- | --- |
+| Can two changes measure the same and look different? | [Compare the Presence lights](entries/presence/2026-12-18-band/entry.md). |
 | Why does the light inside a 3D turbine look flat? | Choose **Core replay** in Frame Check. [See the matched shots](entries/ignition/2026-12-17-core/entry.md). |
 | Can a rig change shape when its joints return to the same pose? | [Check the surface after a switch](#same-pose-different-shape). |
+
+[![Presence light comparison](entries/presence/2026-12-18-band/card.jpg)](entries/presence/2026-12-18-band/entry.md)
 
 [![Ignition comparison of the original core and the star and gimbal](entries/ignition/2026-12-17-core/card.jpg)](entries/ignition/2026-12-17-core/entry.md)
 
@@ -53,4 +62,4 @@ npm test
 
 [Report a problem or contribute](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Code license](LICENSE) · [Artwork, brand and font terms](NOTICE)
 
-The application code uses Apache 2.0. The renders, signature and fonts have separate terms. Frame Check does not contact RealityLVN or an AI provider. Your notes and crops may identify a project. The separate decision file includes filenames.
+The application code uses Apache 2.0. The renders, signature and fonts have separate terms. Frame Check does not contact RealityLVN or an AI provider. Notes, crops and file hashes may identify a project. The blind decision file includes filenames.

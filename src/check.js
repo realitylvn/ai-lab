@@ -19,6 +19,7 @@ let box = null,
   cropData = [],
   loading = false
 const isOpen = () => pick === undefined
+const editable = () => isOpen() && !revision?.comparison
 const msg = (s) => ($('message').textContent = s)
 const isSample = () => !pair[0]?.file
 const regionText = () =>
@@ -44,16 +45,18 @@ $('revise').onclick = () => editQuestion($('goal').hidden)
 
 async function decode(item) {
   let url = item.src
+  let fingerprint
   if (item.file) {
     if (item.file.size > 40000000) throw Error('Use images smaller than 40 MB each.')
     const buffer = await item.file.arrayBuffer()
     url = URL.createObjectURL(new Blob([buffer], { type: validate(buffer) }))
+    if (crypto.subtle) fingerprint = await digest(buffer)
   }
   try {
     const image = new Image()
     image.src = url
     await image.decode()
-    return { name: item.name, image, file: !!item.file }
+    return { name: item.name, image, file: !!item.file, fingerprint }
   } catch {
     throw Error('One frame could not be decoded. Export a new PNG, JPEG or WebP and retry.')
   } finally {
@@ -64,11 +67,16 @@ async function load(files, study = 'light') {
   const id = ++loadNumber
   msg('')
   const core = !files && study === 'core'
-  const inputs = files ? Array.from(files, (f) => ({ name: f.name, file: f })) : samples[study]
+  const demo = !files && study === 'presence'
+  const inputs = files
+    ? Array.from(files, (f) => ({ name: f.name, file: f }))
+    : demo
+      ? [samples.presence[0]]
+      : samples[study]
   loading = true
   try {
-    if (inputs.length !== 2) throw Error('Select exactly two still images in one go.')
-    if (inputs[0].name === inputs[1].name)
+    if (![1, 2].includes(inputs.length)) throw Error('Select one original or two matching stills.')
+    if (inputs[0].name === inputs[1]?.name)
       throw Error('Use distinct filenames so you can tell the versions apart at reveal.')
     if (
       pair.length &&
@@ -79,7 +87,7 @@ async function load(files, study = 'light') {
     const rows = await Promise.all(inputs.map(decode))
     if (id !== loadNumber) return
     const a = rows[0].image,
-      b = rows[1].image
+      b = rows[1]?.image ?? a
     for (const frame of [a, b]) {
       const { naturalWidth: w, naturalHeight: h } = frame
       if (!w || !h || w > 16384 || h > 16384 || w * h > 24000000)
@@ -89,7 +97,8 @@ async function load(files, study = 'light') {
       throw Error(
         'The frames have different dimensions. Export both at the same pixel size to line them up.',
       )
-    pair = crypto.getRandomValues(new Uint8Array(1))[0] & 1 ? rows : rows.reverse()
+    pair =
+      rows.length === 1 || crypto.getRandomValues(new Uint8Array(1))[0] & 1 ? rows : rows.reverse()
     W = a.naturalWidth
     H = a.naturalHeight
     panel.style.aspectRatio = String(clamp(W / H, 1, 2.4))
@@ -115,10 +124,11 @@ async function load(files, study = 'light') {
     title()
     drag = null
     box = null
+    setupRevision(rows.length === 1, demo)
     cx = cy = split = 0.5
     zoom = 1
     unlock()
-    mode('wipe')
+    mode(revision ? 'a' : 'wipe')
     resize()
   } catch (error) {
     if (id === loadNumber) msg(error.message)
@@ -220,10 +230,14 @@ function paint() {
   paintBox()
 }
 function paintBox() {
-  setVisible('region', !!box)
-  if (!box) return
+  drawRegion('region', box)
+  drawRegion('guard', revision?.guard)
+}
+function drawRegion(id, box) {
+  setVisible(id, !!box)
+  if (!box || !pair.length) return
   const r = rect()
-  Object.assign($('region').style, {
+  Object.assign($(id).style, {
     left: r.x + box.x * r.k + 'px',
     top: r.y + box.y * r.k + 'px',
     width: box.w * r.k + 'px',
@@ -231,6 +245,7 @@ function paintBox() {
   })
 }
 function mode(next) {
+  if (pair.length === 1) next = 'a'
   view = next
   panel.dataset.mode = view
   for (const el of document.querySelectorAll('[data-view]'))
@@ -251,14 +266,16 @@ $('split').oninput = () => {
   paint()
 }
 function arm(value) {
+  if (value) showMarks(true)
   selecting = value
-  $('mark').setAttribute('aria-pressed', String(value))
-  $('mark').querySelector('span').textContent = value ? 'Cancel mark' : 'Mark area'
-  panel.classList.toggle('drawing', value)
+  $('mark').setAttribute('aria-pressed', String(value === true))
+  $('mark').querySelector('span').textContent =
+    value === true ? 'Cancel mark' : revision ? 'Mark change' : 'Mark area'
+  panel.classList.toggle('drawing', !!value)
   $('coords').textContent = box ? regionText() : ''
-  setVisible('clear', !!box && isOpen())
-  setVisible('mark', isOpen())
-  setVisible('center', isOpen())
+  setVisible('clear', !!box && editable())
+  setVisible('mark', editable())
+  setVisible('center', editable())
   $('hint').textContent = value
     ? 'Drag across one detail in the image. Escape cancels.'
     : isOpen()
@@ -266,9 +283,10 @@ function arm(value) {
         ? 'The same area is marked in both frames.'
         : 'You can mark a detail to include in the revision brief.'
       : 'Your selection is locked. Edit the decision to change the mark.'
+  revisionControls()
   paintBox()
 }
-$('mark').onclick = () => arm(!selecting)
+$('mark').onclick = () => arm(selecting !== true)
 $('clear').onclick = () => {
   box = null
   arm(false)
@@ -276,12 +294,14 @@ $('clear').onclick = () => {
 $('center').onclick = () => {
   const w = Math.max(1, Math.round(W / (3 * zoom))),
     h = Math.max(1, Math.round(H / (3 * zoom)))
-  box = {
+  const candidate = {
     x: clamp(Math.round(cx * W - w / 2), 0, W - w),
     y: clamp(Math.round(cy * H - h / 2), 0, H - h),
     w,
     h,
   }
+  if (selecting === 'guard') revision.guard = candidate
+  else box = candidate
   arm(false)
 }
 function pos(e) {
@@ -304,7 +324,16 @@ panel.onpointerdown = (e) => {
     : view === 'wipe' && (zoom === 1 || Math.abs(p.u - split * panel.clientWidth) < 24)
       ? 'wipe'
       : 'pan'
-  drag = { ...p, type, id: e.pointerId, box, cx, cy }
+  drag = {
+    ...p,
+    type,
+    id: e.pointerId,
+    box,
+    guard: revision?.guard,
+    protect: selecting === 'guard',
+    cx,
+    cy,
+  }
   panel.setPointerCapture(e.pointerId)
   if (type === 'wipe') panel.onpointermove(e)
 }
@@ -313,12 +342,14 @@ panel.onpointermove = (e) => {
   const p = pos(e),
     r = rect()
   if (drag.type === 'box') {
-    box = {
+    const candidate = {
       x: Math.min(p.x, drag.x),
       y: Math.min(p.y, drag.y),
       w: Math.abs(p.x - drag.x),
       h: Math.abs(p.y - drag.y),
     }
+    if (drag.protect) revision.guard = candidate
+    else box = candidate
     paintBox()
     return
   }
@@ -331,7 +362,9 @@ panel.onpointermove = (e) => {
 }
 function finish(ok) {
   if (drag?.type === 'box') {
-    if (!ok || !box?.w || !box?.h) box = drag.box
+    if (drag.protect) {
+      if (!ok || !revision.guard?.w || !revision.guard?.h) revision.guard = drag.guard
+    } else if (!ok || !box?.w || !box?.h) box = drag.box
     arm(false)
   }
   drag = null
@@ -531,4 +564,10 @@ $('decision').onclick = () => {
     new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' }),
   )
 }
-load(null, location.hash === '#core' ? 'core' : 'light')
+attachRevision()
+if (samples.presence) {
+  $('sample').closest('label').hidden = true
+  $('restart').hidden = false
+  $('restart').onclick = () => load(null, 'presence')
+  load(null, 'presence')
+} else load(null, location.hash === '#core' ? 'core' : 'light')

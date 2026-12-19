@@ -1,7 +1,7 @@
 {
   "name": "realitylvn-ai-lab",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Compare two renders offline and prepare a revision brief.",
   "type": "module",
   "engines": { "node": ">=22" },
