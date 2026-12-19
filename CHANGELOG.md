@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.3.0 · Rig Check
+
+Measure world-space joint transforms and visible vertices before and after a switch in Maya. Inspect an original sleeve in the offline viewer, reproduce the controlled failure and recovery, or check a copy of your own rig. The Maya tool can print a short report without object names for manual sharing.
+
+Tested in Maya 2027 on Windows in classic DG evaluation. See the [guide](tools/rig-check/README.md) for tolerances and limits. The two production rigs stay private.
+
 ## 0.2.0 · Review a revision
 
 Start from one render. Mark a change and a protected detail, save the marks and compare a returned frame to the original. Count exact changes or ignore a single RGB level. Save your decision with a reason. Two-image blind reviews remain available.

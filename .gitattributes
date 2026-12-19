@@ -1,5 +1,7 @@
 * text=auto eol=lf
 *.png binary
+*.webp binary
+/entries/rig-check/**/Rig-Check.html linguist-generated=true
 *.jpg binary
 *.woff2 binary
 /Frame-Check.html linguist-generated=true

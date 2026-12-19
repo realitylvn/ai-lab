@@ -1,12 +1,22 @@
 # Parametric AI Lab
 
-**Did the AI revision fix the detail you marked?** Start with one render, mark what should change and protect what you want to keep. Review the return offline.
+**The joints match. Does the surface?** Check what happens when an animator switches control modes and returns to the starting pose. Inspect the example in a browser or measure a copy of your own rig in Maya.
 
-[Download Frame Check · HTML, 4.64 MB](https://github.com/realitylvn/ai-lab/releases/download/v0.2.0/Frame-Check.html) · [Get the offline Lab · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.2.0/Parametric-AI-Lab-0.2.0.zip) · [Release notes](CHANGELOG.md)
+[Try Rig Check · HTML](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Rig-Check.html) · [Get the Maya toolkit · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Rig-Check-0.3.0.zip) · [Run the example](tools/rig-check/README.md)
+
+[![Before the switch, after the return and the measured displacement on the sleeve](entries/rig-check/2026-12-19-switch/comparison.jpg)](entries/rig-check/2026-12-19-switch/entry.md)
+
+In the example, **3,536 vertices** move more than 0.01 cm while all three joints return within tolerance. Open **Rig-Check.html** and drag across the top of the sleeve. Toggle **Lost support** and **Restored**. [See what happened on two production rigs](entries/rig-check/2026-12-19-switch/entry.md).
+
+## Frame Check
+
+Did an AI revision fix the detail you marked? Start with one render, mark what should change and protect what you want to keep. Review the return offline.
+
+[Download Frame Check · HTML, 4.64 MB](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Frame-Check.html) · [Get the offline Lab · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Parametric-AI-Lab-0.3.0.zip) · [Release notes](CHANGELOG.md)
 
 [![Original, brighter, uniform and shaped light on the Presence gimbal](entries/presence/2026-12-18-band/detail.jpg)](entries/presence/2026-12-18-band/entry.md)
 
-Both of the last two edits change **3,566 pixels** in the mark. Their average brightness differs by about a tenth on a 255-point scale. Which strip looks lit? [Try the Presence example offline](https://github.com/realitylvn/ai-lab/releases/download/v0.2.0/Presence.html) · [Check the numbers](entries/presence/2026-12-18-band/entry.md)
+Both of the last two edits change **3,566 pixels** in the mark. Their average brightness differs by about a tenth on a 255-point scale. Which strip looks lit? [Try the Presence example offline](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Presence.html) · [Check the numbers](entries/presence/2026-12-18-band/entry.md)
 
 [@realitylvn](https://www.instagram.com/realitylvn/) builds tools for artists working with AI in 3D, motion and design. Each study starts with a decision from a real production.
 
@@ -29,9 +39,12 @@ For your own shot, open two identically sized stills with different filenames. U
 
 | Question | Try it |
 | --- | --- |
+| How can I check an IK to FK round trip in Maya? | [Try the Rig Check comparison](entries/rig-check/2026-12-19-switch/entry.md) or [measure a copy of your own scene](tools/rig-check/README.md). |
 | Can two changes measure the same and look different? | [Compare the Presence lights](entries/presence/2026-12-18-band/entry.md). |
 | Why does the light inside a 3D turbine look flat? | Choose **Core replay** in Frame Check. [See the matched shots](entries/ignition/2026-12-17-core/entry.md). |
 | Can a rig change shape when its joints return to the same pose? | [Check the surface after a switch](#same-pose-different-shape). |
+
+[![Rig Check displacement on a mechanical sleeve](entries/rig-check/2026-12-19-switch/card.jpg)](entries/rig-check/2026-12-19-switch/entry.md)
 
 [![Presence light comparison](entries/presence/2026-12-18-band/card.jpg)](entries/presence/2026-12-18-band/entry.md)
 
