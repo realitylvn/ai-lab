@@ -1,0 +1,102 @@
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('fonts/schibsted-grotesk.woff2') format('woff2');
+  font-weight: 400 600;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 400 600;
+}
+@font-face {
+  font-family: 'Michroma';
+  src: url('fonts/michroma-400.woff2') format('woff2');
+  font-weight: 400;
+}
+
+:root {
+  --ink-950: #06070a;
+  --ink-900: #0b0d12;
+  --ink-800: #12151c;
+  --paper-50: #edeff3;
+  --signal-500: #2f7fbf;
+  --signal-300: #6fb3ff;
+  --steel-400: #8fa3b8;
+  --ember-500: #c8672f;
+  --fault: #ef6a6a;
+  --muted: rgba(237, 239, 243, 0.78);
+  --subtle: rgba(237, 239, 243, 0.58);
+  --line: rgba(237, 239, 243, 0.18);
+  --line-strong: rgba(237, 239, 243, 0.38);
+  --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --wide: 'Michroma', 'Eurostile', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--ink-950);
+  color: var(--paper-50);
+  font: 400 16px/1.5 var(--sans);
+}
+
+.label {
+  font: 400 13px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.label b {
+  font-weight: 400;
+  color: var(--signal-300);
+  margin-right: 1.2em;
+}
+
+.marks {
+  position: relative;
+}
+.marks::before,
+.marks::after,
+.marks > .mk::before,
+.marks > .mk::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--line-strong);
+  border-style: solid;
+}
+.marks::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.marks::after {
+  top: -1px;
+  right: -1px;
+  border-width: 1px 1px 0 0;
+}
+.marks > .mk::before {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 1px 1px;
+}
+.marks > .mk::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.wordmark {
+  font: 400 12px/1 var(--wide);
+  letter-spacing: 0.32em;
+  color: var(--paper-50);
+}
+.wordmark i {
+  font-style: normal;
+  color: var(--signal-500);
+}

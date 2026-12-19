@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{policy}}">
+<title>Parametric AI Lab · RealityLVN</title>
+<meta name="description" content="Visual studies and local tools for artists working with AI. Compare two renders, mark a detail and prepare a revision brief.">
+<style>{{style}}</style>
+</head>
+<body>
+<header id="top" class="frame">
+  {{mark}}
+  <nav aria-label="On this page"><a href="#tool">Frame Check</a><a href="#finding">Rig study</a></nav>
+</header>
+<main>
+<section class="opening" aria-labelledby="title">
+ <div class="frame hero">
+  <div class="lead">
+    <h1 id="title">Parametric<br>AI Lab</h1>
+    <p>Tools and production studies for artists working with AI in 3D, motion and design.</p>
+    <a class="btn primary" href="Frame-Check.html">Try Frame Check <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <figure>
+   <div class="art"><img id="object" width="1600" height="900" src="media/cutaway.png" alt="Exposed turbine blades inside the Ignition cell"></div>
+   <figcaption>
+    <div class="caption"><span>Ignition</span><span class="mono" aria-live="polite" id="angle">Cell cutaway</span></div>
+    <div class="angles" role="group" aria-label="Inspect the Ignition cell">
+      <button data-shot="housing" aria-pressed="false">Shell</button><button data-shot="cutaway" aria-pressed="true">Cutaway</button><button data-shot="detail" aria-pressed="false">Detail</button>
+    </div>
+   </figcaption>
+  </figure>
+ </div>
+</section>
+<section id="tool" class="frame spread">
+ <figure class="compare">
+  <div id="wipe" class="marks">
+    <div class="mk"></div>
+    <img alt="Ignition corridor with a bright door" width="1280" height="720" src="media/warm.png">
+    <img alt="The same corridor with cooler light" width="1280" height="720" src="media/cool.png">
+    <i aria-hidden="true"><svg viewBox="0 0 24 24" class="ic"><path d="M8 8l-4 4 4 4m8-8 4 4-4 4"/></svg></i>
+    <input type="range" id="divider" value="48" min="0" max="100" aria-label="Split between lighting studies">
+  </div>
+  <figcaption><span>Ignition · Lighting study</span><span class="mono">Drag to compare</span></figcaption>
+ </figure>
+ <article>
+  <div class="label"><b>Tool</b>Offline review</div>
+  <h2>Frame Check</h2>
+  <p>Which frame makes the door easier to see? Compare two renders before you see their names. Mark the detail that matters and save a brief for your next AI-assisted pass.</p>
+  <div class="actions">
+   <a class="btn primary" download="Frame-Check.html" href="Frame-Check.html"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download Frame Check</a>
+   <a class="btn" href="Frame-Check.html">Open tool</a>
+  </div>
+  <small>One HTML file. Open it in a browser. No sign-in or upload.</small>
+  <details id="core">
+   <summary>Replay the Ignition core review</summary>
+   <p>In the first cutaway, the core looked like a flat disc. RealityLVN spotted it. Codex brought the star and its gimbal back into the same camera view in Blender. Look for the ring passing in front of the light, then behind it.</p>
+   <p>Frame Check recreates that earlier review with two matched crops. Mark the edge of the core, choose a frame and reveal the versions.</p>
+   <a class="btn" href="Frame-Check.html#core">Compare the cores →</a>
+  </details>
+ </article>
+</section>
+<section class="frame spread" id="finding">
+ <article>
+  <div class="label"><b>Finding</b>Rigging in Maya</div>
+  <h2>Same pose.<br>Different shape.</h2>
+  <p>We switched a six-limbed rig from IK to FK and straight back without editing the pose. The joints driving the skin returned within 0.000005 cm. In one test the surface still moved more than 11 cm.</p>
+  <details>
+   <summary>How we checked the rig</summary>
+   <p>We switched between inverse and forward kinematics on one limb at a time. For each return we measured how far each of 484,611 vertices moved from its starting point. The chart shows the larger of the two whole-mesh peaks for the left and right tests. Zero roll is the neutral control.</p>
+   <p>The switch reset the roll control. Some corrective shapes still depended on it. Restoring those weights brought the rolled poses back within 0.00005 cm. That isolated a cause. A permanent repair still needs testing in motion.</p>
+   <p>RealityLVN directed the investigation. Codex ran the tests and checked the saved measurements. The source rig stays private.</p>
+  </details>
+ </article>
+ <figure id="graph">
+   <figcaption><strong>Peak surface change</strong><span class="mono">cm</span></figcaption>
+   <div class="angles" role="group" aria-label="Roll before switching">
+     <button data-roll="in" aria-pressed="true">−20°</button><button data-roll="zero" aria-pressed="false">0°</button><button data-roll="out" aria-pressed="false">+20°</button>
+   </div>
+   <div class="bars" aria-live="polite" aria-atomic="true">
+     <div>Arm <output></output><span><i></i></span></div>
+     <div>Middle leg <output></output><span><i></i></span></div>
+     <div>Rear leg <output></output><span><i></i></span></div>
+   </div>
+   <p class="mono">One rig · Both sides · IK → FK → IK</p>
+ </figure>
+</section>
+</main>
+<footer class="frame"><span>Parametric AI Lab by RealityLVN</span>{{notices}}<a href="#top">Back to top ↑</a></footer>
+<script>{{script}}</script>
+</body></html>

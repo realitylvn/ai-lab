@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+/Frame-Check.html linguist-generated=true
+/index.html linguist-generated=true

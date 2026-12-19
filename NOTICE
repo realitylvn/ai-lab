@@ -1,0 +1,16 @@
+Parametric AI Lab and Frame Check
+Copyright 2026 RealityLVN
+
+The original application code, templates, styles, tests and build scripts
+are licensed under the Apache License, Version 2.0. See LICENSE.
+
+The RealityLVN name, signature, Ignition artwork, renders and comparison
+images are excluded from the code license. You may share these assets
+unchanged as part of an intact copy of the Lab or Frame Check, including
+the bundled examples, with this notice. For other uses, replace them
+with your own assets or obtain permission from RealityLVN. No endorsement
+is implied. The published rig measurements describe one private scene.
+
+The three bundled font files retain their own copyrights and the SIL
+Open Font License, Version 1.1. See src/fonts/OFL.txt in the source or
+the notices included in each HTML file.

@@ -1,0 +1,83 @@
+// Offline build. Inputs are relative to this file, independent of the working directory.
+import { readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { pathToFileURL } from 'node:url'
+
+const bytes = (name) => readFileSync(new URL(name, import.meta.url))
+const read = (name) => bytes(name).toString('utf8').replace(/\r\n?/g, '\n')
+const data = (name, type) => 'data:' + type + ';base64,' + bytes(name).toString('base64')
+const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const embed = (obj) => JSON.stringify(obj).replaceAll('<', '\\u003c')
+const sha = (s, format) => createHash('sha256').update(s).digest(format)
+const entry = 'entries/ignition/2026-12-17-core/'
+const sample = (name, file) => ({ name: 'Ignition · ' + name, src: data(file, 'image/png') })
+
+export function render() {
+  const { version } = JSON.parse(read('package.json'))
+  const samples = {
+    light: [sample('Bright door', 'media/warm.png'), sample('Cool light', 'media/cool.png')],
+    core: [
+      sample('Original cutaway', entry + 'original-core.png'),
+      sample('Star and gimbal', entry + 'ignition-core.png'),
+    ],
+  }
+  const brand = read('src/brand.css').replace(
+    /url\(["'](fonts\/[^"']+)["']\)/g,
+    (_, p) => 'url(' + data('src/' + p, 'font/woff2') + ')',
+  )
+  const notices =
+    '<details class="credits"><summary>Credits and licenses</summary><pre tabindex="0">' +
+    escape(['NOTICE', 'src/fonts/OFL.txt', 'LICENSE'].map(read).join('\n')) +
+    '</pre></details>'
+  function page(name, script) {
+    const home = name === 'home'
+    const policy = [
+      "default-src 'none'",
+      "script-src 'sha256-" + sha(script, 'base64') + "'",
+      "style-src 'unsafe-inline'",
+      'img-src ' + (home ? "'self' " : '') + 'data: blob:',
+      'font-src data:',
+      "connect-src 'none'",
+      "object-src 'none'",
+      "base-uri 'none'",
+      "form-action 'none'",
+      "frame-src 'none'",
+      "worker-src 'none'",
+    ].join('; ')
+    const fields = {
+      policy,
+      version,
+      notices,
+      mark: read('src/signature.html').trim(),
+      script,
+      style: [brand, read('src/base.css'), read('src/' + name + '.css')].join('\n'),
+    }
+    return read('src/' + name + '.html').replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (!Object.hasOwn(fields, key)) throw Error('Unknown field ' + key)
+      return fields[key]
+    })
+  }
+  const tool = page(
+    'check',
+    "'use strict'\nconst samples=" +
+      embed(samples) +
+      '\n' +
+      read('src/formats.js') +
+      '\n' +
+      read('src/check.js'),
+  )
+  // Browsers may ignore a download attribute on a sibling file: URL.
+  // A blob preserves the exact standalone download when opening the Lab offline.
+  const download =
+    'if(location.protocol==="file:"){document.querySelector("[download]").href=URL.createObjectURL(new Blob([' +
+    embed(tool) +
+    '],{type:"text/html;charset=utf-8"}))}'
+  const home = page('home', read('src/home.js') + '\n' + download)
+  return { 'Frame-Check.html': tool, 'index.html': home }
+}
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  for (const [name, html] of Object.entries(render())) {
+    writeFileSync(new URL(name, import.meta.url), html)
+    console.log(name, Buffer.byteLength(html), sha(html, 'hex'))
+  }
+}

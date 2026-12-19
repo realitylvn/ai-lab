@@ -1,0 +1,393 @@
+.frame {
+  margin: auto;
+  width: min(89%, 1580px);
+}
+header,
+footer,
+figcaption,
+nav,
+.caption,
+.angles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+header,
+footer {
+  padding: 23px 0;
+  font-size: 15px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+nav {
+  gap: 36px;
+}
+.opening {
+  overflow: hidden;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  padding-block: clamp(34px, 5vw, 94px) clamp(24px, 3vw, 56px);
+}
+.lead {
+  z-index: 1;
+  padding-bottom: 2.4vw;
+  pointer-events: none;
+}
+.lead a {
+  pointer-events: auto;
+}
+h1 {
+  font-size: clamp(72px, 7.72vw, 137px);
+  line-height: 0.94;
+  letter-spacing: -0.071em;
+}
+.lead p {
+  font-size: clamp(17px, 1.48vw, 26px);
+  line-height: 1.42;
+  max-width: 34ch;
+  margin: 1.4em 0 1.65em;
+}
+.lead a {
+  min-height: 50px;
+  padding: 0 23px;
+  gap: 30px;
+}
+.hero figure {
+  position: relative;
+  min-width: 0;
+}
+.art {
+  margin: 0 -14% 0 -2%;
+  position: relative;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.art img {
+  mask-image:
+    linear-gradient(to right, transparent, #000 17%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+figcaption {
+  font-size: 14px;
+  padding-top: 14px;
+}
+.hero figcaption {
+  margin-left: 9%;
+}
+.caption {
+  gap: 14px;
+}
+.caption .mono {
+  border-left: 1px solid var(--line-strong);
+  padding-left: 14px;
+}
+.angles {
+  justify-content: flex-start;
+  gap: 0;
+}
+.angles button {
+  font-size: 14px;
+  color: var(--muted);
+  padding: 10px 16px;
+  border-bottom: 2px solid var(--line);
+}
+.angles button[aria-pressed='true'] {
+  border-color: var(--signal-300);
+  color: var(--signal-300);
+}
+.spread {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(45px, 6.4vw, 110px);
+  display: grid;
+  grid-template-columns: 1.27fr 1fr;
+  align-items: center;
+  gap: 7%;
+}
+.marks {
+  --split: 48%;
+  cursor: ew-resize;
+  outline: 1px solid var(--line);
+  isolation: isolate;
+}
+.marks::before,
+.marks::after,
+.marks > .mk::before,
+.marks > .mk::after {
+  z-index: 2;
+  border-color: var(--signal-300);
+  pointer-events: none;
+}
+.marks img + img {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split));
+}
+.marks i {
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  background: var(--paper-50);
+  width: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.marks svg {
+  background: var(--paper-50);
+  border-radius: 50%;
+  color: var(--ink-950);
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  flex: none;
+}
+#divider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+}
+.marks:focus-within {
+  outline: 2px solid var(--signal-300);
+  outline-offset: 5px;
+}
+h2 {
+  font-size: clamp(48px, 4.65vw, 80px);
+  margin: 0.4em 0 0.38em;
+}
+article p {
+  font-size: clamp(17px, 1.3vw, 22px);
+  line-height: 1.53;
+}
+article .actions {
+  margin: 1.8em 0 0.85em;
+}
+small,
+footer {
+  color: var(--steel-400);
+}
+small {
+  font-size: 14px;
+  display: block;
+}
+summary {
+  color: var(--signal-300);
+  cursor: pointer;
+  padding: 20px 0 6px;
+}
+details p {
+  font-size: 16px;
+  margin-top: 12px;
+}
+#core .btn {
+  margin-top: 18px;
+}
+footer {
+  flex-wrap: wrap;
+}
+footer .credits[open] {
+  width: 100%;
+  order: 1;
+}
+footer .credits summary {
+  padding: 0;
+}
+#finding {
+  grid-template-columns: 1fr 1.16fr;
+}
+#graph {
+  background: var(--ink-900);
+  padding: clamp(22px, 3vw, 58px);
+}
+#graph figcaption {
+  font-size: 20px;
+  padding: 0;
+}
+#graph strong {
+  font-weight: 500;
+}
+#graph .angles {
+  margin: 1.3rem 0 2rem;
+}
+#graph .angles button {
+  min-width: 72px;
+}
+.bars div {
+  margin-bottom: 1.55rem;
+}
+.bars output {
+  float: right;
+  font: 15px var(--mono);
+}
+.bars span {
+  display: block;
+  height: 7px;
+  background: var(--ink-800);
+  margin-top: 0.6em;
+}
+.bars i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--signal-300);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0 42px;
+}
+@media (min-width: 1850px) {
+  .art {
+    margin-right: -6%;
+  }
+}
+@media (max-width: 1060px) {
+  .hero {
+    grid-template-columns: 42% 58%;
+  }
+  .lead p {
+    max-width: 29ch;
+  }
+  .hero figcaption {
+    margin: 0;
+  }
+  .caption .mono {
+    display: none;
+  }
+  .spread {
+    gap: 5%;
+    grid-template-columns: 1.05fr 1fr;
+  }
+  .btn {
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  header {
+    padding: 18px 0;
+  }
+  nav {
+    gap: 16px;
+  }
+  .hero,
+  .spread,
+  #finding {
+    grid-template-columns: 100%;
+    gap: 30px;
+  }
+  .hero {
+    padding-block: 54px 30px;
+  }
+  h1 {
+    font-size: clamp(66px, 13.1vw, 96px);
+  }
+  .lead {
+    padding: 0;
+  }
+  .lead p {
+    max-width: 36ch;
+    margin: 22px 0 26px;
+    font-size: 18px;
+  }
+  .art {
+    margin: -0.6em -9% 0 -3%;
+  }
+  .caption .mono {
+    display: inline;
+  }
+  .spread {
+    padding-block: 48px;
+  }
+  .compare {
+    grid-row: 2;
+  }
+  h2 {
+    font-size: clamp(43px, 9vw, 62px);
+  }
+  .label {
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .frame {
+    width: 90%;
+  }
+  .signature {
+    gap: 8px;
+  }
+  .signature svg {
+    width: 14px;
+    height: 29px;
+  }
+  .signature .wordmark {
+    font-size: 12px;
+  }
+  header,
+  nav,
+  figcaption,
+  footer {
+    font-size: 13px;
+    gap: 13px;
+  }
+  .caption .mono {
+    display: none;
+  }
+  .angles button {
+    font-size: 13px;
+    padding: 12px 11px;
+  }
+  .mono {
+    font-size: 11px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .btn {
+    padding: 10px 13px;
+    gap: 9px;
+  }
+  .hero {
+    padding-top: 41px;
+  }
+  .hero figcaption {
+    padding-top: 4px;
+  }
+  .lead a {
+    min-height: 46px;
+    font-size: 15px;
+  }
+  .compare figcaption {
+    font-size: 12px;
+  }
+  .hero .art {
+    margin-left: -9%;
+    margin-right: -12%;
+  }
+  footer span {
+    max-width: 19ch;
+  }
+}
+@media (max-width: 365px) {
+  nav a:last-child {
+    display: none;
+  }
+  .hero {
+    gap: 20px;
+  }
+  h1 {
+    font-size: 59px;
+  }
+  .angles button {
+    padding-inline: 9px;
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{policy}}">
+<meta name="referrer" content="no-referrer">
+<title>Frame Check · RealityLVN</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header>
+  <div class="name">{{mark}}<h1>Frame Check</h1></div>
+  <div class="actions">
+    <label class="examples">Example
+      <select id="sample" aria-label="Load an example">
+        <option value="">Choose a study</option>
+        <option value="light">Corridor lighting</option>
+        <option value="core">Core replay</option>
+      </select>
+    </label>
+    <button class="btn" id="open"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M2 19V5h7l3 3h9v11H2zM2 11h19"/></svg>Open two images</button>
+    <input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden>
+  </div>
+</header>
+<main>
+  <div id="message" role="alert"></div>
+  <div id="workspace">
+    <section class="viewer" aria-label="Compare frames">
+      <div class="tools">
+       <div id="modes" class="seg" role="group" aria-label="View">
+        <button data-view="a" aria-pressed="false" title="View A (1)">A</button><button data-view="b" aria-pressed="false" title="View B (2)">B</button><button data-view="wipe" aria-pressed="true" title="Compare (3)">Split</button><button data-view="diff" aria-pressed="false" title="Absolute RGB difference at four times brightness (4)">Difference</button>
+       </div>
+       <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="scale" title="Fit the full frame">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+      </div>
+      <div id="screen" tabindex="0" role="group" aria-label="Frame viewer. Use 1 to 4 to switch views, plus or minus to zoom and arrow keys to pan.">
+        <canvas id="surface" aria-label="Current comparison"></canvas>
+        <span id="flagA" class="flag">A</span><span id="flagB" class="flag">B</span>
+        <div id="line" aria-hidden="true"><span>‹ ›</span></div>
+        <div id="region" hidden></div>
+        <div class="landing" hidden id="landing">Drop two matching frames</div>
+      </div>
+      <div class="sub"><span id="info" class="mono"></span><span id="modeNote"></span></div>
+      <div class="adjust" id="splitControl">
+        <label for="split">A</label><input id="split" type="range" min="0" max="100" value="50" aria-label="Split position"><label for="split">B</label>
+      </div>
+      <div class="marking">
+        <button id="mark" class="btn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M9 12h6m-3-3v6"/></svg><span>Mark area</span></button>
+        <button id="center">Mark center</button>
+        <button id="clear" hidden>Clear mark</button>
+        <output class="mono" id="coords"></output>
+      </div>
+      <p class="helper" id="hint" aria-live="polite"></p>
+    </section>
+    <aside>
+      <div class="label" id="kind" aria-live="polite">Example</div>
+      <h2 id="question">Which frame makes the door easier to see?</h2>
+      <p id="replay" class="helper" hidden>This pair recreates a past review. Inspect the core behind the crossbar. Use the same mark to compare its edges in both renders.</p>
+      <div id="draft">
+        <button id="revise" aria-expanded="false" aria-controls="goal">Edit question</button>
+        <textarea hidden rows="3" id="goal" aria-label="Review question" autocomplete="off" spellcheck="false" maxlength="200"></textarea>
+        <label for="note">What should stay or change?</label>
+        <textarea rows="3" id="note" spellcheck="false" autocomplete="off" placeholder="Keep the door in focus. Soften the floor reflections."></textarea>
+        <div class="choices"><button class="btn" id="preferA">Choose A</button><button class="btn" id="preferB">Choose B</button></div>
+        <button id="tie">No preference</button>
+        <p class="helper">The order is shuffled. Your choice reveals both filenames.</p>
+      </div>
+      <div id="decided" hidden>
+        <h3 id="choice" role="status" tabindex="-1"></h3>
+        <p class="source" id="nameA"></p><p class="source" id="nameB"></p>
+        <button id="edit">Edit decision</button>
+        <label for="brief">Revision brief for Claude or Codex</label>
+        <textarea rows="7" id="brief" spellcheck="false" autocomplete="off"></textarea>
+        <label class="opt"><input id="pixels" type="checkbox">Include both marked crops</label>
+        <div class="thumbs" id="thumbs" hidden><figure><img id="crop0" alt="Crop from frame A"><figcaption>A</figcaption></figure><figure><img id="crop1" alt="Crop from frame B"><figcaption>B</figcaption></figure></div>
+        <p class="helper" id="packet"></p>
+        <button class="btn primary" id="save">Save AI brief</button>
+        <p class="helper">Review the files, then give them to your own AI client. Nothing is sent automatically.</p>
+        <button id="decision">Save decision with filenames</button>
+      </div>
+    </aside>
+  </div>
+  <details>
+    <summary>Using Frame Check</summary>
+    <p>Open or drop two same-size PNG, JPEG or WebP stills, up to 24 megapixels and 40 MB each. Use matching camera views. Loading another pair replaces this review. Save your decision first.</p>
+    <p>Use 1 and 2 for A and B, 3 for the split, 4 for difference. Zoom with + and −. Pan the enlarged view by dragging away from the divider or using arrow keys. Fit resets the view. Drag a box with Mark area or use Mark center. Edit your decision to move a mark.</p>
+    <p>Difference shows absolute RGB changes multiplied by four, over black for transparency. It reflects what the browser decodes at the current zoom. It cannot determine quality, diagnose a rig or report scene distances. Use single-frame images. Each side can be up to 16,384 pixels. Crop export supports up to 8 megapixels.</p>
+    <p>The brief uses A and B labels. Check your own text and crops for identifying details before sharing. The separate decision file includes the original filenames. This tool has no provider connection, telemetry or project storage. Reloading clears the review.</p>
+  </details>
+  {{notices}}
+</main>
+<footer><span>Parametric AI Lab · RealityLVN</span><span>Offline · {{version}}</span></footer>
+<script>{{script}}</script>
+</body></html>
