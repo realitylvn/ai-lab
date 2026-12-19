@@ -1,4 +1,4 @@
-Parametric AI Lab and Frame Check
+Parametric AI Lab, Frame Check and Rig Check
 Copyright 2026 RealityLVN
 
 The original application code, templates, styles, tests and build scripts
@@ -6,10 +6,11 @@ are licensed under the Apache License, Version 2.0. See LICENSE.
 
 The RealityLVN name, signature, Ignition and Presence artwork, renders and comparison
 images are excluded from the code license. You may share these assets
-unchanged as part of an intact copy of the Lab, Frame Check or Presence review, including
+unchanged as part of an intact copy of the Lab, Frame Check, Rig Check or Presence review, including
 the bundled examples, with this notice. For other uses, replace them
 with your own assets or obtain permission from RealityLVN. No endorsement
-is implied. The published rig measurements describe one private scene.
+is implied. The Rig Check Python example and the geometry it generates are
+included under the code license. The supplied render images retain the terms above.
 
 The three bundled font files retain their own copyrights and the SIL
 Open Font License, Version 1.1. See src/fonts/OFL.txt in the source or

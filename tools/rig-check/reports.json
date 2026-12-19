@@ -1,0 +1,164 @@
+{
+  "repeat": {
+    "frame": 1.0,
+    "space": "world",
+    "unit": "cm",
+    "thresholds": {
+      "surface_cm": 0.01,
+      "position_cm": 0.0001,
+      "basis": 1e-06
+    },
+    "joint_count": 3,
+    "joint_position_cm": 0.0,
+    "joint_basis": 0.0,
+    "joints_match": true,
+    "surface_match": true,
+    "surfaces": [
+      {
+        "mesh": "|FlexCoupling|FlexCouplingShape",
+        "vertices": 14592,
+        "above": 0,
+        "peak_cm": 0.0,
+        "vertex": 0,
+        "rms_cm": 0.0
+      }
+    ],
+    "mode": 1.0,
+    "support": 1.0
+  },
+  "control_fk": {
+    "frame": 1.0,
+    "space": "world",
+    "unit": "cm",
+    "thresholds": {
+      "surface_cm": 0.01,
+      "position_cm": 0.0001,
+      "basis": 1e-06
+    },
+    "joint_count": 3,
+    "joint_position_cm": 0.0,
+    "joint_basis": 0.0,
+    "joints_match": true,
+    "surface_match": true,
+    "surfaces": [
+      {
+        "mesh": "|FlexCoupling|FlexCouplingShape",
+        "vertices": 14592,
+        "above": 0,
+        "peak_cm": 0.0,
+        "vertex": 0,
+        "rms_cm": 0.0
+      }
+    ],
+    "mode": 0.0,
+    "support": 1.0
+  },
+  "control": {
+    "frame": 1.0,
+    "space": "world",
+    "unit": "cm",
+    "thresholds": {
+      "surface_cm": 0.01,
+      "position_cm": 0.0001,
+      "basis": 1e-06
+    },
+    "joint_count": 3,
+    "joint_position_cm": 0.0,
+    "joint_basis": 0.0,
+    "joints_match": true,
+    "surface_match": true,
+    "surfaces": [
+      {
+        "mesh": "|FlexCoupling|FlexCouplingShape",
+        "vertices": 14592,
+        "above": 0,
+        "peak_cm": 0.0,
+        "vertex": 0,
+        "rms_cm": 0.0
+      }
+    ],
+    "mode": 1.0,
+    "support": 1.0
+  },
+  "loss_fk": {
+    "frame": 1.0,
+    "space": "world",
+    "unit": "cm",
+    "thresholds": {
+      "surface_cm": 0.01,
+      "position_cm": 0.0001,
+      "basis": 1e-06
+    },
+    "joint_count": 3,
+    "joint_position_cm": 0.0,
+    "joint_basis": 0.0,
+    "joints_match": true,
+    "surface_match": true,
+    "surfaces": [
+      {
+        "mesh": "|FlexCoupling|FlexCouplingShape",
+        "vertices": 14592,
+        "above": 0,
+        "peak_cm": 0.0,
+        "vertex": 0,
+        "rms_cm": 0.0
+      }
+    ],
+    "mode": 0.0,
+    "support": 1.0
+  },
+  "loss": {
+    "frame": 1.0,
+    "space": "world",
+    "unit": "cm",
+    "thresholds": {
+      "surface_cm": 0.01,
+      "position_cm": 0.0001,
+      "basis": 1e-06
+    },
+    "joint_count": 3,
+    "joint_position_cm": 0.0,
+    "joint_basis": 0.0,
+    "joints_match": true,
+    "surface_match": false,
+    "surfaces": [
+      {
+        "mesh": "|FlexCoupling|FlexCouplingShape",
+        "vertices": 14592,
+        "above": 3536,
+        "peak_cm": 1.3485579739628097,
+        "vertex": 7296,
+        "rms_cm": 0.2916574151659028
+      }
+    ],
+    "mode": 1.0,
+    "support": 0.0
+  },
+  "restore": {
+    "frame": 1.0,
+    "space": "world",
+    "unit": "cm",
+    "thresholds": {
+      "surface_cm": 0.01,
+      "position_cm": 0.0001,
+      "basis": 1e-06
+    },
+    "joint_count": 3,
+    "joint_position_cm": 0.0,
+    "joint_basis": 0.0,
+    "joints_match": true,
+    "surface_match": true,
+    "surfaces": [
+      {
+        "mesh": "|FlexCoupling|FlexCouplingShape",
+        "vertices": 14592,
+        "above": 0,
+        "peak_cm": 0.0,
+        "vertex": 0,
+        "rms_cm": 0.0
+      }
+    ],
+    "mode": 1.0,
+    "support": 1.0
+  }
+}

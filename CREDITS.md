@@ -5,12 +5,13 @@ Visual direction and production work by [@realitylvn](https://www.instagram.com/
 | Tool | Used for | Terms |
 | --- | --- | --- |
 | [Frame Check](GUIDE.md) | Offline review and replay | [Apache 2.0 for code](LICENSE) |
+| [Rig Check](tools/rig-check/README.md) | Maya measurement and comparison | [Apache 2.0 for code](LICENSE) |
 | [three.js](https://threejs.org/) | Presence renders | MIT |
-| [Blender](https://www.blender.org/) | Ignition renders | GPL-2.0-or-later |
+| [Blender](https://www.blender.org/) | Ignition and Rig Check renders | GPL-2.0-or-later |
 | [Autodesk Maya](https://www.autodesk.com/products/maya/overview) | Rig measurements | Commercial |
 | [mGear](https://mgear-framework.com/) | Rig switching | MIT |
 
-The 3D applications and production scenes are separate from this distribution. The rig study contains aggregate readings from a single rig.
+The 3D applications and production scenes are separate from this distribution. Rig Check includes an original example and reports aggregate measurements from two private production rigs. The example runs without mGear.
 
 Schibsted Grotesk, JetBrains Mono and Michroma are bundled in WOFF2 format. Their copyright notices and the [SIL Open Font License](src/fonts/OFL.txt) are also embedded in the HTML files.
 
