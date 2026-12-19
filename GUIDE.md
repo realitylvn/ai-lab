@@ -2,7 +2,18 @@
 
 Open **Frame-Check.html** directly in a desktop browser. Everything needed for both examples is in the file. No project files are needed to try it.
 
-## Inspect the same detail
+## Start with one render
+
+1. Use **Open images** with one file. Draw a blue box with **Mark change**. Optionally use **Protect area** to mark a second detail. Protection measures a region. It cannot prevent an edit.
+2. Write what should change. Save the text brief and, separately, a marked crop if needed. **Save marks** stores your question, note, dimensions, rectangles and a SHA-256 fingerprint. Open the exact original and choose **Restore marks** to resume. A re-encoded copy will fail the check. Marks require browser support for Web Crypto.
+3. Use **Open revised frame** for the new render. A stays original and B shows the revision. Check the camera and alignment first. The marks stay at the same **image coordinates**. Redraw them when an object moves to another part of the frame.
+4. Compare, choose **Keep** or **Revise**, give a reason and save the review. The JSON includes the marks, counts, tolerance, choice, reason and available file fingerprints. These revision records omit filenames and images. Keep them private. A file fingerprint can identify an exact file.
+
+Counts use original-size decoded RGB pixels composited on black. A pixel counts once when any channel changes. **Ignore one RGB step** counts only changes greater than one in at least one channel. Compare two unchanged renders first to assess noise. Outside includes everything beyond the blue mark. Protection counts independently and may overlap either area. A count cannot tell you whether an edit was intended.
+
+Open **Presence.html** for a premarked example. Use **Uniform** or **Shaped**, then press **1** and **2** to compare against the original. Try hiding the marks. Save your decision before changing versions.
+
+## Inspect the same detail in a blind pair
 
 Open two static PNG, JPEG or WebP files together, or drop them on the page. Use distinct filenames and matching pixel dimensions after orientation. The limits are 40 MB per file, 24 megapixels per image and 16,384 pixels per side. Export a still first for animation, HDR or scene files.
 
@@ -21,7 +32,7 @@ Difference compares the browser’s displayed pixels at the current zoom. Black 
 
 Frame Check makes no model calls and has no account, analytics or upload service. Image processing and file generation run in the browser. Reloading starts over. Files you download remain on your device. Browser extensions, synced folders and external AI clients have their own data handling.
 
-| Save option | Contents |
+| Blind review save option | Contents |
 | --- | --- |
 | Brief | Editable UTF-8 text with the question, choice, image dimensions, region, note and revision request. No source names are added automatically. |
 | Brief and crops | A ZIP containing only brief.txt, A.png and B.png. The same rectangle is exported from both frames, up to 8 megapixels per crop, with transparency over black. |

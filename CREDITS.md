@@ -5,6 +5,7 @@ Visual direction and production work by [@realitylvn](https://www.instagram.com/
 | Tool | Used for | Terms |
 | --- | --- | --- |
 | [Frame Check](GUIDE.md) | Offline review and replay | [Apache 2.0 for code](LICENSE) |
+| [three.js](https://threejs.org/) | Presence renders | MIT |
 | [Blender](https://www.blender.org/) | Ignition renders | GPL-2.0-or-later |
 | [Autodesk Maya](https://www.autodesk.com/products/maya/overview) | Rig measurements | Commercial |
 | [mGear](https://mgear-framework.com/) | Rig switching | MIT |
