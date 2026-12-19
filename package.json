@@ -1,8 +1,8 @@
 {
   "name": "realitylvn-ai-lab",
   "private": true,
-  "version": "0.2.0",
-  "description": "Compare two renders offline and prepare a revision brief.",
+  "version": "0.3.0",
+  "description": "Check rig switches in Maya and review render revisions offline.",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {

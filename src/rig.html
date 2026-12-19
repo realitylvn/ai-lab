@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-{{digest}}'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rig Check · Parametric AI Lab</title>
+<style>
+{{styles}}
+body{width:min(1520px,92%);margin:auto}header,.bar,footer,.bottom{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding:19px 0;border-bottom:1px solid var(--line)}
+main{padding:clamp(25px,3vw,56px) 0}.eyebrow{font:12px/1.5 var(--mono);color:var(--signal-300);letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(40px,5.3vw,82px);margin:13px 0 14px}h2{font-size:clamp(28px,2.3vw,39px)}p{line-height:1.55}main>p{font-size:clamp(16px,1.4vw,22px);max-width:80ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,388px);gap:clamp(20px,3.2vw,52px);margin:34px 0 0}
+.bar{padding-bottom:13px}.bar div,.buttons{display:flex}.bar button,.buttons button{min-height:40px;font-size:14px;padding:7px 15px;border:1px solid var(--line);margin-right:-1px}button[aria-pressed=true]{background:#102033;border-color:var(--signal-300);color:var(--signal-300);z-index:1}
+input{accent-color:var(--signal-300);cursor:pointer}label{cursor:pointer;display:flex;gap:7px;align-items:center}input[type=checkbox]{width:17px;height:17px}
+#scene{position:relative;aspect-ratio:1.6;overflow:hidden;touch-action:pan-y;background:#040509}
+#scene img,#scene svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#scene.wipe{cursor:ew-resize}
+#left,#right{position:absolute;top:12px;color:#ddd;font:12px var(--mono);background:#06070abc;padding:4px 8px}
+#left{left:12px}#right{right:12px}.bottom{margin:10px 0 0;font:13px var(--mono);color:var(--steel-400)}#slide{flex:1;min-width:80px}aside{border-top:2px solid var(--signal-500);background:var(--ink-900);padding:clamp(19px,2vw,32px);align-self:start}
+.buttons{margin:14px 0 18px}.buttons button{flex:1;padding:8px}#explain{min-height:4.65em;font-size:15px}dl{margin:20px 0 16px}dl div{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}dt{font-size:15px}dd{margin:0;font:14px var(--mono);color:var(--signal-300)}dd.warn{color:#ffb272}
+#tol{display:block;width:100%;margin:13px 0 0}output{font:14px var(--mono);color:var(--signal-300)}
+.note{color:var(--steel-400);font-size:14px;margin-top:16px}details{border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}details p{margin-top:13px;max-width:86ch}summary{cursor:pointer}pre{white-space:pre-wrap;font-size:11px}footer{border-top:1px solid var(--line);padding:24px 0 42px}
+@media(max-width:940px){.layout{grid-template-columns:1fr}#explain{min-height:0}.bar button{padding:6px 10px}header{gap:10px}.bottom{font-size:11px}.bar{gap:8px}.bar label{font-size:13px}}
+</style>
+<header>{{signature}}<span class="mono">Parametric AI Lab &nbsp; / &nbsp; Rig Check</span></header>
+<main>
+<div class="eyebrow">03 &nbsp; / &nbsp; Maya &nbsp; · &nbsp; Switch study</div>
+<h1>Same joints. Different shape.</h1>
+<p>Switch from IK to FK and back. The joints return to their pose. Does the sleeve hold its shape?</p>
+<div class="layout"><div>
+<div class="bar"><div id="views"><button data-tab="wipe" aria-pressed="true">Split</button><button data-tab="start">Before</button><button data-tab="loss">After</button><button data-tab="drift">Change map</button></div>
+<label><input type="checkbox" id="bones" checked>Joints</label></div>
+<div class="marks"><div id="scene" class="wipe">
+<img id="before" src="{{start}}" alt="Original support on the elbow">
+<img id="after" src="{{loss}}" alt="Return with support lost">
+<img id="map" hidden src="{{drift}}" alt="Distance from the original, brightest across the outer rib">
+<svg viewBox="0 0 1440 900" aria-hidden="true">
+<g id="skel" fill="#06070a" stroke="#b9e4ff" stroke-width="3">
+<polyline points="{{joints}}" stroke-width="9" stroke="#06070ab0" fill="none"/><polyline points="{{joints}}" fill="none" stroke-dasharray="10 6"/>{{nodes}}
+</g>
+<g id="guide" transform="translate(720,0)"><line y2="900" stroke="#fff" stroke-width="2"/><circle cy="450" r="25" fill="#edeff3"/><path d="M-5 442l-7 8 7 8M5 442l7 8-7 8" stroke="#050712" fill="none" stroke-width="3"/></g>
+</svg>
+<span id="left">Before</span><span id="right">After</span>
+</div></div>
+<div class="bottom"><span id="caption">Drag to compare</span><input type="range" min="0" max="100" value="50" id="slide" aria-label="Position of split"><span>14,592 vertices</span></div>
+<p class="note" id="mapNote">Look at the outer curve above the middle joint. The metal cuffs stay in place.</p>
+</div>
+<aside>
+<div class="eyebrow">IK → FK → IK</div>
+<div class="buttons" id="cases"><button data-case="control">Control</button><button data-case="loss" aria-pressed="true">Lost support</button><button data-case="restore">Restored</button></div>
+<p id="explain"></p>
+<dl aria-live="polite">
+<div><dt>Joint transforms</dt><dd id="pose"></dd></div>
+<div><dt>Surface</dt><dd id="mesh"></dd></div>
+<div><dt>Peak shift</dt><dd id="peak"></dd></div>
+<div><dt>Above tolerance</dt><dd id="count"></dd></div>
+</dl>
+<label for="tol" class="bottom">Surface tolerance <output id="read"></output></label>
+<input id="tol" type="range" min="1" max="150" value="1" step="1" aria-label="Tolerance in hundredths of a centimeter">
+<p class="note">Change the threshold to recount vertices. The geometry stays fixed.</p>
+</aside></div>
+</main>
+<details><summary>How the comparison works</summary><p>This original Maya coupling bends through two bones. A separate shape fills out the outer curve. The clean switch preserves that setting. The failure deliberately clears it on return. Restoring just that setting recovers the surface. This demonstrates one failure mode on a test rig.</p>
+<p>The dotted line joins the three projected joint positions. We checked full world transforms, including the 3 × 3 basis. Position tolerance is 0.0001 cm and basis tolerance is 0.000001 per element. The mesh check uses world-space distances between corresponding vertices. The count includes distances strictly greater than the selected value.</p>
+<p>Blender rendered the Maya surfaces from one camera. The control and recovery differ from the start by at most 0.000002 cm and reuse the original view. The change map uses a fixed color scale on the returned mesh, shaded and interpolated across faces. The counts use the measured vertices directly.</p></details>
+<details><summary>Run the check on your own rig</summary><p>Open the README in the Rig Check ZIP. On a copy of your scene, capture a mesh with rig_check.Review, use the rig’s own switch in both directions, then call check() on the same frame. The check can select the vertex with the largest displacement. The measurements stay in Maya.</p></details>
+<details><summary>Credits and licenses</summary><p>RealityLVN · Original example and check built with Codex. Maya 2027 · Blender 5.2 · Windows. </p><pre>{{license}}</pre></details>
+<footer class="mono"><span>RealityLVN &nbsp; / &nbsp; Rig Check 0.3.0</span><span>World space &nbsp; · &nbsp; cm</span></footer>
+<script>{{script}}</script>
+</html>

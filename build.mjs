@@ -84,7 +84,27 @@ export function render() {
     embed(tool) +
     '],{type:"text/html;charset=utf-8"}))}'
   const home = page('home', read('src/home.js') + '\n' + download)
-  return { 'Frame-Check.html': tool, 'index.html': home, [study + 'Presence.html']: replay }
+  const rig = 'entries/rig-check/2026-12-19-switch/'
+  const measurements = JSON.parse(read(rig + 'measurements.json'))
+  const code = read('src/rig.js').replace('{{data}}', () => embed(measurements.cases))
+  const fields = {
+    signature: read('src/signature.html'),
+    styles: brand + '\n' + read('src/base.css'),
+    license: escape(['NOTICE', 'src/fonts/OFL.txt', 'LICENSE'].map(read).join('\n')),
+    script: code,
+    digest: sha(code, 'base64'),
+    joints: measurements.joints.map(p => p.join(',')).join(' '),
+    nodes: measurements.joints.map(([x,y]) => '<circle cx="' + x + '" cy="' + y + '" r="14"/>').join(''),
+    ...Object.fromEntries(['start','loss','drift'].map(k => [k,data(rig+k+'.webp','image/webp')])),
+  }
+  const viewer = read('src/rig.html').replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    if (!Object.hasOwn(fields, key)) throw Error('Unknown field ' + key)
+    return fields[key]
+  })
+  return {
+    'Frame-Check.html': tool, 'index.html': home, [study + 'Presence.html']: replay,
+    [rig + 'Rig-Check.html']: viewer,
+  }
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   for (const [name, html] of Object.entries(render())) {
