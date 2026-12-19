@@ -190,6 +190,7 @@ details p {
   font-size: 16px;
   margin-top: 12px;
 }
+#presence .btn,
 #core .btn {
   margin-top: 18px;
 }

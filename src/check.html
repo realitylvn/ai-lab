@@ -19,7 +19,8 @@
         <option value="core">Core replay</option>
       </select>
     </label>
-    <button class="btn" id="open"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M2 19V5h7l3 3h9v11H2zM2 11h19"/></svg>Open two images</button>
+    <button id="restart" hidden>Restart study</button>
+    <button class="btn" id="open"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M2 19V5h7l3 3h9v11H2zM2 11h19"/></svg>Open images</button>
     <input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden>
   </div>
 </header>
@@ -37,8 +38,8 @@
         <canvas id="surface" aria-label="Current comparison"></canvas>
         <span id="flagA" class="flag">A</span><span id="flagB" class="flag">B</span>
         <div id="line" aria-hidden="true"><span>‹ ›</span></div>
-        <div id="region" hidden></div>
-        <div class="landing" hidden id="landing">Drop two matching frames</div>
+        <div id="region" hidden></div><div id="guard" hidden></div>
+        <div class="landing" hidden id="landing">One original or two frames</div>
       </div>
       <div class="sub"><span id="info" class="mono"></span><span id="modeNote"></span></div>
       <div class="adjust" id="splitControl">
@@ -48,6 +49,9 @@
         <button id="mark" class="btn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M9 12h6m-3-3v6"/></svg><span>Mark area</span></button>
         <button id="center">Mark center</button>
         <button id="clear" hidden>Clear mark</button>
+        <button id="protect" hidden class="btn" aria-pressed="false">Protect area</button>
+        <button id="removeGuard" hidden>Clear protection</button>
+        <button id="overlays" hidden>Hide marks</button>
         <output class="mono" id="coords"></output>
       </div>
       <p class="helper" id="hint" aria-live="polite"></p>
@@ -60,10 +64,41 @@
         <button id="revise" aria-expanded="false" aria-controls="goal">Edit question</button>
         <textarea hidden rows="3" id="goal" aria-label="Review question" autocomplete="off" spellcheck="false" maxlength="200"></textarea>
         <label for="note">What should stay or change?</label>
-        <textarea rows="3" id="note" spellcheck="false" autocomplete="off" placeholder="Keep the door in focus. Soften the floor reflections."></textarea>
+        <textarea rows="3" id="note" maxlength="12000" spellcheck="false" autocomplete="off" placeholder="Keep the door in focus. Soften the floor reflections."></textarea>
+        <div id="blind">
         <div class="choices"><button class="btn" id="preferA">Choose A</button><button class="btn" id="preferB">Choose B</button></div>
         <button id="tie">No preference</button>
         <p class="helper">The order is shuffled. Your choice reveals both filenames.</p>
+        <p class="helper solo">Have just one frame? Open it to mark a change and check the next render.</p></div>
+        <div id="single" hidden>
+          <p class="helper" id="singleTip">Mark the change in blue. Protect a second area with a dashed line to check for unintended changes.</p>
+          <button class="btn" id="exportIntent">Save brief (.txt)</button>
+          <button id="saveCrop">Save marked crop</button>
+          <button id="savePlan">Save marks</button>
+          <button id="restorePlan">Restore marks</button>
+          <input hidden type="file" id="planFile" accept=".json">
+          <p class="helper" id="planTip">Save marks to resume later with this original. Share only the brief or crop you choose.</p>
+        </div>
+      </div>
+      <div id="revision" hidden>
+        <div id="tryPasses" hidden class="choices">
+          <button class="btn" id="testFlat">Uniform</button>
+          <button class="btn" id="testShape">Shaped</button>
+        </div>
+        <button id="receive" class="btn primary">Open revised frame</button>
+        <input hidden type="file" id="revisionFile" accept="image/png,image/jpeg,image/webp">
+        <div id="result" hidden>
+          <p class="helper" id="intent"></p>
+          <div id="readings" aria-live="polite"></div>
+          <label class="opt"><input id="tolerance" type="checkbox">Ignore one RGB step</label>
+          <p class="helper">Changed pixels / total at original size. Protection counts separately. Boxes stay at fixed image coordinates. Check alignment before trusting a zero.</p>
+          <label for="reason">What worked or failed?</label>
+          <textarea rows="2" id="reason" autocomplete="off" spellcheck="false"></textarea>
+          <div class="choices"><button class="btn" id="keep" aria-pressed="false">Keep</button><button class="btn" id="redo" aria-pressed="false">Revise</button></div>
+          <button class="btn primary" id="saveVerdict" disabled>Save review (.json)</button>
+          <button id="reopen">Back to original</button>
+        </div>
+        <p id="returnError" role="alert"></p>
       </div>
       <div id="decided" hidden>
         <h3 id="choice" role="status" tabindex="-1"></h3>
@@ -82,7 +117,9 @@
   </div>
   <details>
     <summary>Using Frame Check</summary>
-    <p>Open or drop two same-size PNG, JPEG or WebP stills, up to 24 megapixels and 40 MB each. Use matching camera views. Loading another pair replaces this review. Save your decision first.</p>
+    <p>Open one original to start a revision or two matching frames for a blind choice. Use PNG, JPEG or WebP stills up to 24 megapixels and 40 MB each. Use matching camera views. Save before loading a new review.</p>
+    <p>For a revision, mark one area to change and optionally protect another. Save the text brief and, if useful, the marked crop. Open the returned frame with Open revised frame. A stays the original and B is the return. The counter uses the largest absolute RGB difference per pixel on black. Ignore one RGB step counts changes greater than one. Your verdict stays yours.</p>
+    <p>Save marks stores the question, note, rectangles and a digest of the original. Reopen the exact original file and restore marks to resume. A saved review includes the verdict and counts. Neither JSON contains images or filenames. Keep these records local.</p>
     <p>Use 1 and 2 for A and B, 3 for the split, 4 for difference. Zoom with + and −. Pan the enlarged view by dragging away from the divider or using arrow keys. Fit resets the view. Drag a box with Mark area or use Mark center. Edit your decision to move a mark.</p>
     <p>Difference shows absolute RGB changes multiplied by four, over black for transparency. It reflects what the browser decodes at the current zoom. It cannot determine quality, diagnose a rig or report scene distances. Use single-frame images. Each side can be up to 16,384 pixels. Crop export supports up to 8 megapixels.</p>
     <p>The brief uses A and B labels. Check your own text and crops for identifying details before sharing. The separate decision file includes the original filenames. This tool has no provider connection, telemetry or project storage. Reloading clears the review.</p>

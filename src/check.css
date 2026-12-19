@@ -3,6 +3,117 @@ body {
   width: 92%;
   max-width: 1740px;
 }
+.solo,
+#planTip {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#guard {
+  position: absolute;
+  border: 2px dashed #ffcb87;
+  box-shadow: 0 0 0 1px #06070a80;
+}
+#protect,
+#removeGuard {
+  color: #ffcb87;
+}
+#protect[aria-pressed='true'] {
+  border-color: #ffcb87;
+}
+.revision #region {
+  box-shadow: 0 0 0 1px #0009;
+}
+.revision [data-shape] .flag {
+  font-size: 12px;
+}
+#revision,
+#readings,
+#intent,
+#tryPasses,
+#singleTip {
+  margin: 16px 0;
+}
+#intent {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#receive,
+#exportIntent,
+#saveVerdict {
+  width: 100%;
+  margin: 10px 0;
+}
+#returnError {
+  color: #ffa792;
+  font-size: 14px;
+}
+#readings div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+#readings output {
+  font: 13px/1.6 var(--mono);
+  color: var(--signal-300);
+}
+#readings .guarded output {
+  color: #ffcb87;
+}
+#overlays,
+#saveCrop,
+#savePlan,
+#restorePlan,
+#reopen {
+  font-size: 14px;
+  color: var(--signal-300);
+  padding: 9px 12px 9px 0;
+}
+#reopen {
+  width: 100%;
+}
+#tryPasses .btn {
+  padding-inline: 6px;
+}
+#tryPasses {
+  margin: 0;
+}
+.revision #screen.hideMarks #region,
+.revision #screen.hideMarks #guard {
+  display: none;
+}
+.revision .marking {
+  gap: 10px;
+}
+.revision #coords {
+  font-size: 12px;
+}
+.revision #modes button {
+  padding-inline: 10px;
+}
+.revision #flagA,
+.revision #flagB {
+  padding-inline: 7px;
+}
+.revision #kind {
+  line-height: 1.4;
+}
+.revision #screen[data-mode='a'] {
+  cursor: default;
+}
+.revision #screen.drawing {
+  cursor: crosshair;
+}
+@media (max-width: 460px) {
+  .revision #modes button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
 header,
 footer,
 .name,

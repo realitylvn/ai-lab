@@ -57,15 +57,26 @@ export function render() {
       return fields[key]
     })
   }
-  const tool = page(
-    'check',
-    "'use strict'\nconst samples=" +
-      embed(samples) +
-      '\n' +
-      read('src/formats.js') +
-      '\n' +
-      read('src/check.js'),
-  )
+  const makeTool = (examples) =>
+    page(
+      'check',
+      "'use strict'\nconst samples=" +
+        embed(examples) +
+        '\n' +
+        read('src/revision.js') +
+        '\n' +
+        read('src/formats.js') +
+        '\n' +
+        read('src/check.js'),
+    )
+  const tool = makeTool(samples)
+  const study = 'entries/presence/2026-12-18-band/'
+  const replay = makeTool({
+    presence: ['original', 'matched', 'return'].map((name) => ({
+      name,
+      src: data(study + name + '.png', 'image/png'),
+    })),
+  })
   // Browsers may ignore a download attribute on a sibling file: URL.
   // A blob preserves the exact standalone download when opening the Lab offline.
   const download =
@@ -73,7 +84,7 @@ export function render() {
     embed(tool) +
     '],{type:"text/html;charset=utf-8"}))}'
   const home = page('home', read('src/home.js') + '\n' + download)
-  return { 'Frame-Check.html': tool, 'index.html': home }
+  return { 'Frame-Check.html': tool, 'index.html': home, [study + 'Presence.html']: replay }
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   for (const [name, html] of Object.entries(render())) {

@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.2.0 · Review a revision
+
+Start from one render. Mark a change and a protected detail, save the marks and compare a returned frame to the original. Count exact changes or ignore a single RGB level. Save your decision with a reason. Two-image blind reviews remain available.
+
+**Presence.html** opens a marked production example. Switch between two lighting passes and check the eye. The offline ZIP includes the example, stills and a Node.js measurement script. Open **index.html** after extraction. See the [guide](GUIDE.md) for the limits of a fixed mark.
+
 ## 0.1.0 · Frame Check
 
 Compare two renders locally, mark one area and save an editable revision brief. Try a blind corridor lighting choice or replay the Ignition core correction. The offline Lab also includes three views of the turbine and a Maya rig study.
