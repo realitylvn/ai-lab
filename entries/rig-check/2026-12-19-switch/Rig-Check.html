@@ -327,15 +327,15 @@ input{accent-color:var(--signal-300);cursor:pointer}label{cursor:pointer;display
 <p>The dotted line joins the three projected joint positions. We checked full world transforms, including the 3 × 3 basis. Position tolerance is 0.0001 cm and basis tolerance is 0.000001 per element. The mesh check uses world-space distances between corresponding vertices. The count includes distances strictly greater than the selected value.</p>
 <p>Blender rendered the Maya surfaces from one camera. The control and recovery differ from the start by at most 0.000002 cm and reuse the original view. The change map uses a fixed color scale on the returned mesh, shaded and interpolated across faces. The counts use the measured vertices directly.</p></details>
 <details><summary>Run the check on your own rig</summary><p>Open the README in the Rig Check ZIP. On a copy of your scene, capture a mesh with rig_check.Review, use the rig’s own switch in both directions, then call check() on the same frame. The check can select the vertex with the largest displacement. The measurements stay in Maya.</p></details>
-<details><summary>Credits and licenses</summary><p>RealityLVN · Original example and check built with Codex. Maya 2027 · Blender 5.2 · Windows. </p><pre>Parametric AI Lab, Frame Check and Rig Check
+<details><summary>Credits and licenses</summary><p>RealityLVN · Original example and check built with Codex. Maya 2027 · Blender 5.2 · Windows. </p><pre>Parametric AI Lab, Motion Check, Frame Check and Rig Check
 Copyright 2026 RealityLVN
 
 The original application code, templates, styles, tests and build scripts
 are licensed under the Apache License, Version 2.0. See LICENSE.
 
-The RealityLVN name, signature, Ignition and Presence artwork, renders and comparison
+The RealityLVN name, signature, Ignition and Presence artwork, renders, study clips and comparison
 images are excluded from the code license. You may share these assets
-unchanged as part of an intact copy of the Lab, Frame Check, Rig Check or Presence review, including
+unchanged as part of an intact copy of the Lab, Motion Check, Frame Check, Rig Check or Presence review, including
 the bundled examples, with this notice. For other uses, replace them
 with your own assets or obtain permission from RealityLVN. No endorsement
 is implied. The Rig Check Python example and the geometry it generates are

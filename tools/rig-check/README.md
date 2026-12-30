@@ -1,6 +1,6 @@
 # Rig Check · Maya 2027
 
-RealityLVN · 0.3.0
+RealityLVN · Lab 0.4.0 · Maya tool unchanged since 0.3.0
 
 Open **Rig-Check.html** in a desktop browser to inspect the measured example without Maya. In the full Lab, find it in the Rig Check entry under entries. Move the divider across the crown of the sleeve, toggle the joints and compare the controls. The map shows displacement on the returned surface. Its colors are fixed. Adjusting the threshold recounts measured vertices.
 

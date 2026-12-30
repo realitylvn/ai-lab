@@ -1,0 +1,102 @@
+{
+  "criteria": [
+    "Communication",
+    "Physical craft",
+    "Progression",
+    "Framing"
+  ],
+  "shots": [
+    {
+      "name": "Ignition 01",
+      "ballots": [
+        {
+          "order": "24103",
+          "votes": [
+            "E>A>C>B>D",
+            "C>E>A>D>B",
+            "C>E>A>B>D",
+            "E>A>B>C>D"
+          ]
+        },
+        {
+          "order": "30142",
+          "votes": [
+            "D>A>C>E>B",
+            "C>D>A=E>B",
+            "C>D>A=E>B",
+            "D>A>E>C>B"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Presence 01",
+      "ballots": [
+        {
+          "order": "30241",
+          "votes": [
+            "A>D>C>E>B",
+            "A>C>D>E>B",
+            "A=D>C>E>B",
+            "A=D>C>E>B"
+          ]
+        },
+        {
+          "order": "14203",
+          "votes": [
+            "C>E>A>B>D",
+            "E>C>B>A>D",
+            "C>A>E=B>D",
+            "E=B>C>A>D"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ignition 02",
+      "ballots": [
+        {
+          "order": "13024",
+          "votes": [
+            "B>E>D>A>C",
+            "B>E>D>A>C",
+            "E>B>D>A>C",
+            "B=D>E>A>C"
+          ]
+        },
+        {
+          "order": "42031",
+          "votes": [
+            "A>D>B>E>C",
+            "D>A>B>E>C",
+            "A>D>B=E>C",
+            "A>D>B=E>C"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Presence 02",
+      "ballots": [
+        {
+          "order": "02413",
+          "votes": [
+            "C>E>B>D>A",
+            "C>E>D>B>A",
+            "C>E>B>D>A",
+            "C>B>E>D>A"
+          ]
+        },
+        {
+          "order": "31420",
+          "votes": [
+            "C>D>A>B>E",
+            "C>A>B>D>E",
+            "C>D>B>A>E",
+            "D>C>A>B>E"
+          ]
+        }
+      ]
+    }
+  ]
+}
