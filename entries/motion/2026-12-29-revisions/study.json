@@ -1,0 +1,33 @@
+{
+  "shots": [
+    {
+      "name": "Ignition 01",
+      "question": "Which version makes the stored charge easier to read?",
+      "ranks": [4.875, 2.25, 3, 2.125, 2.75],
+      "finding": "The extra lights made each step easier to count for one judge. The other lost sight of the moving contact.",
+      "verdict": "unresolved"
+    },
+    {
+      "name": "Presence 01",
+      "question": "Which eye feels more aware of you?",
+      "ranks": [5, 3.625, 2.25, 1.625, 2.5],
+      "finding": "Both judges preferred revision 3 overall. Its square opening frames a pupil that starts off center.",
+      "verdict": "loss"
+    },
+    {
+      "name": "Ignition 02",
+      "question": "Which version makes the final lock feel more secure?",
+      "ranks": [5, 3.875, 2.9375, 1.5625, 1.625],
+      "finding": "The return wave clarified the lock for one judge. The brighter seams drew the other judge’s attention away from the catches.",
+      "verdict": "unresolved"
+    },
+    {
+      "name": "Presence 02",
+      "question": "Which eye makes stronger contact with you?",
+      "ranks": [5, 3.625, 2.625, 2.625, 1.125],
+      "finding": "In revision 4 the pupil stays off center through frame 32, then meets your gaze by frame 48. Both judges preferred that timing.",
+      "verdict": "gain"
+    }
+  ],
+  "means": [4.96875, 3.34375, 2.703125, 1.984375, 2]
+}

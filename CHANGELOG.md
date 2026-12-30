@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.4.0 · Motion Check
+
+Compare two muted clips on a shared timeline. Step through the action, drag the wipe and choose a take before revealing its name. Export your decision locally. The [guide](MOTION.md) covers browser support, timing and privacy.
+
+Try the [revision study](entries/motion/2026-12-29-revisions/entry.md) with four Ignition and Presence shots. See how each changed over five stages. Anonymous AI rankings and a replayable scoring script accompany the clips. The Frame Check and Rig Check workflows remain available.
+
 ## 0.3.0 · Rig Check
 
 Measure world-space joint transforms and visible vertices before and after a switch in Maya. Inspect an original sleeve in the offline viewer, reproduce the controlled failure and recovery, or check a copy of your own rig. The Maya tool can print a short report without object names for manual sharing.

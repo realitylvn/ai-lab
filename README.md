@@ -1,8 +1,20 @@
 # Parametric AI Lab
 
+**Would you keep the fourth revision?** Watch the charge climb through Ignition or catch the instant a Presence eye meets your gaze. Choose between two moving versions before you know which came later.
+
+[Download Motion Check · single HTML](https://github.com/realitylvn/ai-lab/releases/download/v0.4.0/Motion-Check.html) · [Get the offline Lab](https://github.com/realitylvn/ai-lab/releases/download/v0.4.0/Parametric-AI-Lab-0.4.0.zip) · [Guide](MOTION.md)
+
+[![Two anonymous takes of a charging mechanism and an opening eye](entries/motion/2026-12-29-revisions/preview.jpg)](entries/motion/2026-12-29-revisions/entry.md)
+
+Open the downloaded HTML in a desktop browser. Choose **Keep A**, **Keep B** or **No preference**. Reveal the order, compare your pick with the AI reviewers and replay any two of the five stages. Try **Your clips** to review two local videos with a shared timeline, a wipe and frame stepping. No sign-in or upload.
+
+[Read the findings and reproduce the rankings](entries/motion/2026-12-29-revisions/entry.md). The judges ranked sampled stills. Your moving comparison is a separate decision. Nothing is submitted.
+
+## Rig Check
+
 **The joints match. Does the surface?** Check what happens when an animator switches control modes and returns to the starting pose. Inspect the example in a browser or measure a copy of your own rig in Maya.
 
-[Try Rig Check · HTML](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Rig-Check.html) · [Get the Maya toolkit · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Rig-Check-0.3.0.zip) · [Run the example](tools/rig-check/README.md)
+[Try Rig Check · HTML](https://github.com/realitylvn/ai-lab/releases/download/v0.4.0/Rig-Check.html) · [Get the Maya toolkit · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.4.0/Rig-Check-0.4.0.zip) · [Run the example](tools/rig-check/README.md)
 
 [![Before the switch, after the return and the measured displacement on the sleeve](entries/rig-check/2026-12-19-switch/comparison.jpg)](entries/rig-check/2026-12-19-switch/entry.md)
 
@@ -12,11 +24,11 @@ In the example, **3,536 vertices** move more than 0.01 cm while all three joints
 
 Did an AI revision fix the detail you marked? Start with one render, mark what should change and protect what you want to keep. Review the return offline.
 
-[Download Frame Check · HTML, 4.64 MB](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Frame-Check.html) · [Get the offline Lab · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Parametric-AI-Lab-0.3.0.zip) · [Release notes](CHANGELOG.md)
+[Download Frame Check · HTML, 4.64 MB](https://github.com/realitylvn/ai-lab/releases/download/v0.4.0/Frame-Check.html) · [Get the offline Lab · ZIP](https://github.com/realitylvn/ai-lab/releases/download/v0.4.0/Parametric-AI-Lab-0.4.0.zip) · [Release notes](CHANGELOG.md)
 
 [![Original, brighter, uniform and shaped light on the Presence gimbal](entries/presence/2026-12-18-band/detail.jpg)](entries/presence/2026-12-18-band/entry.md)
 
-Both of the last two edits change **3,566 pixels** in the mark. Their average brightness differs by about a tenth on a 255-point scale. Which strip looks lit? [Try the Presence example offline](https://github.com/realitylvn/ai-lab/releases/download/v0.3.0/Presence.html) · [Check the numbers](entries/presence/2026-12-18-band/entry.md)
+Both of the last two edits change **3,566 pixels** in the mark. Their average brightness differs by about a tenth on a 255-point scale. Which strip looks lit? [Try the Presence example offline](https://github.com/realitylvn/ai-lab/releases/download/v0.4.0/Presence.html) · [Check the numbers](entries/presence/2026-12-18-band/entry.md)
 
 [@realitylvn](https://www.instagram.com/realitylvn/) builds tools for artists working with AI in 3D, motion and design. Each study starts with a decision from a real production.
 
@@ -75,4 +87,4 @@ npm test
 
 [Report a problem or contribute](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Code license](LICENSE) · [Artwork, brand and font terms](NOTICE)
 
-The application code uses Apache 2.0. The renders, signature and fonts have separate terms. Frame Check does not contact RealityLVN or an AI provider. Notes, crops and file hashes may identify a project. The blind decision file includes filenames.
+The application code uses Apache 2.0. The renders, signature and fonts have separate terms. Neither Motion Check nor Frame Check contacts RealityLVN or an AI provider. Notes, crops and file hashes may identify a project. The blind decision file includes filenames.
