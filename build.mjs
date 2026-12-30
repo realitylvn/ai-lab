@@ -12,7 +12,7 @@ const sha = (s, format) => createHash('sha256').update(s).digest(format)
 const entry = 'entries/ignition/2026-12-17-core/'
 const sample = (name, file) => ({ name: 'Ignition · ' + name, src: data(file, 'image/png') })
 
-export function render() {
+export function render(portable = false) {
   const { version } = JSON.parse(read('package.json'))
   const samples = {
     light: [sample('Bright door', 'media/warm.png'), sample('Cool light', 'media/cool.png')],
@@ -37,6 +37,7 @@ export function render() {
       "style-src 'unsafe-inline'",
       'img-src ' + (home ? "'self' " : '') + 'data: blob:',
       'font-src data:',
+      ...(name === 'motion' ? ["media-src " + (portable ? "" : "'self' ") + "data: blob:"] : []),
       "connect-src 'none'",
       "object-src 'none'",
       "base-uri 'none'",
@@ -101,13 +102,35 @@ export function render() {
     if (!Object.hasOwn(fields, key)) throw Error('Unknown field ' + key)
     return fields[key]
   })
+  const dir = 'entries/motion/2026-12-29-revisions/'
+  const studyData = JSON.parse(read(dir+'study.json'))
+  const motionSources = studyData.shots.map((shot, i) => shot.ranks.map((_, n) => {
+    const path = dir+'s'+(i+1)+'-r'+n+'.mp4'
+    return portable ? data(path, 'video/mp4') : path
+  }))
+  const thumbs = studyData.shots.map((_,i)=>data('media/shot'+(i+1)+'.webp','image/webp'))
+  const motion = page('motion', [
+    "'use strict'",
+    'const motionVersion='+embed(version),
+    'const studyData='+embed(studyData),
+    'const motionSources='+embed(motionSources),
+    'const thumbs='+embed(thumbs),
+    read('src/transport.js'), read('src/motion.js')
+  ].join('\n'))
   return {
+    'Motion-Check.html': motion,
     'Frame-Check.html': tool, 'index.html': home, [study + 'Presence.html']: replay,
     [rig + 'Rig-Check.html']: viewer,
   }
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  for (const [name, html] of Object.entries(render())) {
+  const standalone = process.argv[2] === '--standalone'
+  const pages = render(standalone)
+  if (standalone) {
+    const html = pages['Motion-Check.html']
+    writeFileSync(process.argv[3], html, {flag:'wx'})
+    console.log(process.argv[3], Buffer.byteLength(html), sha(html, 'hex'))
+  } else for (const [name, html] of Object.entries(pages)) {
     writeFileSync(new URL(name, import.meta.url), html)
     console.log(name, Buffer.byteLength(html), sha(html, 'hex'))
   }

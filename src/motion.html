@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{policy}}">
+<title>Motion Check · RealityLVN</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header>{{mark}}<span class="mono">Parametric AI Lab</span><button id="help">How to review</button></header>
+<main>
+<div class="mast"><h1>Motion Check</h1>
+<div class="toggle" aria-label="Source" role="group"><button id="study">Revision study</button><button id="own">Your clips</button></div></div>
+<nav id="shots" aria-label="Select a shot"></nav>
+<section id="files" hidden>
+<h2>Compare two clips</h2>
+<p>Choose two local videos of the same action, aligned at the start. Use matching framing for the wipe. Your browser must support both formats. Choose both files together.</p>
+<form id="setup">
+<label>Video files<input id="clips" type="file" accept="video/*" multiple required></label>
+<label>Review fps<input id="fps" type="number" min="1" max="120" step="any" value="24" required></label>
+<label>Question<input id="prompt" maxlength="140" placeholder="Which take would you keep?"></label>
+<button class="btn primary">Shuffle and compare</button>
+</form>
+<p class="mono">Local only · Muted · Playback ends with the shorter clip. Review fps sets the stepping interval.</p>
+</section>
+<section id="desk">
+<div class="line"><div><p class="mono" id="eyebrow"></p><h2 id="question"></h2></div>
+<div class="toggle" role="group" aria-label="Compare views"><button id="pair">Side by side</button><button id="wipe">Wipe</button></div></div>
+<div id="viewer">
+<figure><video playsinline muted aria-label="Clip A"></video><figcaption>A</figcaption></figure>
+<figure><video playsinline muted aria-label="Clip B"></video><figcaption>B</figcaption></figure>
+<div id="split" hidden><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Wipe position"></div>
+</div>
+<div class="deck">
+<button id="play" class="btn primary">Play</button>
+<div class="steps"><button id="prev" aria-label="Previous frame" title="Previous frame (left arrow)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button><button id="next" aria-label="Next frame" title="Next frame (right arrow)"><svg class="ic" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button></div>
+<div class="track"><input id="time" type="range" min="0" max="107" value="0" aria-label="Review frame"></div>
+<span id="clock" class="mono"></span>
+</div>
+<div id="vote"><span id="hint">Choose to reveal</span><button data-vote="A">Keep A</button><button data-vote="B">Keep B</button><button data-vote="tie">No preference</button></div>
+<section id="reveal" hidden>
+<div class="summary"><div><p class="mono" id="result"></p><h3 id="headline" tabindex="-1"></h3><p id="reason"></p></div>
+<div id="ranks"><p>Mean AI rank <span>1 is best · 5 is last</span></p><div id="chart"></div></div></div>
+<div id="archive"><strong>Replay any two</strong><label>A <select id="left"></select></label><label>B <select id="right"></select></label></div>
+<div class="actions"><button class="btn primary" id="advance">Next shot →</button><button class="btn" id="save">Save decisions</button><button id="reset">Reset study</button></div>
+</section>
+</section>
+<p id="status" role="status"></p>
+<section id="totals" hidden><div class="mono">ALL FOUR SHOTS</div><h2>Did the fourth pass help?</h2><div id="rows"></div><p id="overall"></p></section>
+<details id="method"><summary>About the revision study</summary>
+<p>Four shots, each revised four times by successive AI agents. Compare the last two passes in random order. After each choice you can replay any pair, including the original.</p>
+<p>Four AI reviewers each assessed two shots. Two per shot ranked all five versions from ordered stills and simulated phone views, with the stages hidden. The numbers average their ranks for communication, physical craft, progression and framing. Ties share places.</p>
+<p>A clear result requires both reviewers to prefer the same version and a shift of at least half a place. Your playback choice is separate. The four originals were selected from earlier trials. Each pass changed the maker as well as the work, so these results cannot tell us when every artist should stop.</p></details>
+</main>
+<footer><span class="mono">Motion Check · {{version}}</span>{{notices}}</footer>
+<dialog id="instructions"><form method="dialog"><button class="btn">Close</button></form><h2>How to review</h2>
+<p>Play both takes together. Drag the timeline or step through the action. Try Wipe to inspect the same area in each clip. Move the divider with a finger or the arrow keys.</p>
+<p>Press Space to play or pause and ← or → to step when focus is outside a control. Frame numbers start at zero. Timing uses the browser’s video decoder. Variable rates can repeat or skip source frames.</p>
+<p>Choose a take or record no preference. The study remembers your original decision even when you swap the clips for replay. Save a JSON copy after the reveal. For your own clips the export includes filenames and your question. Nothing is sent to RealityLVN. Closing or reloading clears the session.</p></dialog>
+<script>{{script}}</script>
+</body></html>
